@@ -1,6 +1,12 @@
-#include <iostream>
+#include "Game.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	// Create the game object..
+	Game game;
+
+	// Start the game..
+	game.Run();
+
+	return 0;
 }

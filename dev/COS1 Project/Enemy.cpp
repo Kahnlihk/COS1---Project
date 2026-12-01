@@ -37,3 +37,9 @@ void Enemy::TakeDamage(int damage)
 		_health = 0;
 	}
 }
+
+// Return the enemey's remaining health..
+int Enemy::GetHealth()
+{
+	return _health;
+}

@@ -54,3 +54,46 @@ void Player::CreateCharacter()
 
 	std::cout << "\nCharacter created successfully!\n";
 }
+
+// Display the player's current statistics..
+void Player::DisplayStats()
+{
+	std::cout << "\n===== Character Statistics =====\n";
+	std::cout << "Name: " << _name << "\n";
+	std::cout << "Race: " << _race << "\n";
+	std::cout << "Gender: " << _gender << "\n";
+	std::cout << "level: " << _level << "\n";
+	std::cout << "Health: " << _health << "\n";
+	std::cout << "Experience: " << _experience << "\n";
+	std::cout << "Attack Damage: " << _attackDamage << "\n";
+	std::cout << "Gold: " << _gold << "\n";
+}
+
+// Return the player's attack damage..
+int Player::GetAttackDamage()
+{
+	return _attackDamage;
+}
+
+// Return the plyer's remaining health..
+int Player::GetHealth()
+{
+	return _health;
+}
+
+// Reduce the player's health when attacked..
+void Player::TakeDamage(int damage)
+{
+	_health -= damage;
+
+	if (_health < 0)
+	{
+		_health = 0;
+	}
+}
+
+// Increase the player's experience..
+void Player::GainExperience(int experience)
+{
+	_experience += experience;
+}
