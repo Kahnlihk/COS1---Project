@@ -1,30 +1,12 @@
-# 🚀 Welcome to Project & Portfolio!
-
-This repository will be used to keep track of research and development conducted in this class. Follow the instructions below to get started.
-cos
-### Getting Started
-
-**1.** Review the [About](./docs/01_about/README.md) README and all of the links it provides.
-
-**2.** Review the documentation and [Getting Started](./docs/02_getting_started/README.md) steps in this repository's docs folder.
-
-**3.** Attend the first Live Lecture to see a live setup demo. If you are unable to attend, make sure to watch the archive.
-
-### Next Steps...
-
-After completing the above steps, feel free to begin updating this readme where indicated below. Remember to update this document each week to receive proper credit for the weekly Milestone assignment.
-
-<br>
-
-> ❗️ &nbsp; Now that you have read to this point, go ahead and delete this sentence and everything above it.
-
-<br>
-
 # Project & Portfolio 1
 
-### Student First & Last Name
+### Ian J. Campbell
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is Ian J. Campbell. I am a student from Lehi, Utah. I am a Computer Science student at Full Sail University.
+
+## Project: DarkLord: Reckoning of the Realms
+
+"Born with nothing. Forged through battle. Destined for Legend."
 
 <br>
 
@@ -44,7 +26,14 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+This week, I worked on developing the foundation of my C++ role-playing game. I created three classes called Player, Enemy, and Game. I implemented character creation, a main menu, a basic combat system, and experience points.
+
+Some challenges I encountered were linker errors, organizing my project files, and understanding how different classes communicate with one another. I addressed these challenges by reviewing my code, correcting errors, and frequently compiling and testing my program.
+
+My biggest accomplishment was successfully building and testing the core structure of my game. Players can now create a character, view their character statistics, fight an alien enemy, and earn experience points. I also improved my understanding of GitHub, version control, Markdown documentation, and separating code into header and source files.
+
+For my next milestone, I plan to focus on character leveling, additional enemies, boss encounters, and equipment drops. I also want to begin developing the inventory system and eventually implement a merchant system that allows players to buy and sell equipment.
+
 
 ### Week 2
 
