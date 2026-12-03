@@ -1,5 +1,6 @@
 #include "Game.h"
 #include <iostream>
+#include <limits>
 
 // Start the game and create the player's character..
 void Game::Run()
@@ -15,7 +16,15 @@ void Game::Run()
 	while (choice != 3 && _player.GetHealth() > 0)
 	{
 		DisplayMenu();
-		std::cin >> choice;
+		// Validate the player's menu selection..
+		if (!(std::cin >> choice))
+		{
+			std::cin.clear();
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+			std::cout << "\nInvalid input. Please enter a number from 1 to 3.\n";
+			continue;
+		}
 
 		switch (choice)
 		{
