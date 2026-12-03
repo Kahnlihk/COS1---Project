@@ -61,12 +61,54 @@ void Game::DisplayMenu()
 void Game::FightEnemy()
 {
 	Enemy enemy;
+
+	// Store the player's combat selection..
+	int combatChoice = 0;
 	
 	std::cout << "\nYou encountered an " << enemy.GetName() << "!\n";
 
 	// Continue fighting until the player or enemy dies..
 	while (_player.GetHealth() > 0 && enemy.GetHealth() > 0)
 	{
+
+		// Display the combat menu..
+		std::cout << "\n===== Combat Menu =====\n";
+		std::cout << "1. Attack Enemy\n";
+		std::cout << "2. View Character Statistics\n";
+		std::cout << "3. Attempt to Escape\n";
+		std::cout << "Enter your selection: ";
+
+		// Validate the player's combat selection..
+		if (!(std::cin >> combatChoice))
+		{
+			std::cin.clear();
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+			std::cout << "\nInvalid input. Please enter a number from 1 to 3.\n";
+			continue;
+		}
+
+		// Allow the player to view their character statistics..
+		if (combatChoice == 2)
+		{
+			_player.DisplayStats();
+			continue;
+		}
+
+		// Allow the player to escape from combat..
+		if (combatChoice == 3)
+		{
+			std::cout << "\nYou escaped from combat!\n";
+			return;
+		}
+
+		// Check for an invalid combat selection..
+		if (combatChoice != 1)
+		{
+			std::cout << "\nInvalid selection. Try again.\n";
+			continue;
+		}
+
 		enemy.TakeDamage(_player.GetAttackDamage());
 
 		std::cout << "\nYou punch the enemy for " << _player.GetAttackDamage() << " damage.\n";

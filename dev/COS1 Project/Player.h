@@ -12,6 +12,7 @@ private:
 	// Store the player's starting statitistics..
 	int _level;
 	int _health;
+	int _maxHealth;
 	int _experience;
 	int _attackDamage;
 	int _gold;
