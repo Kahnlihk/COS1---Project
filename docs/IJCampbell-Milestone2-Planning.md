@@ -126,7 +126,7 @@ List the tasks you plan to create as GitHub Issues:
 - [X]   Implement main menu input validation. 
 - [X]   Develop an interactive combat system.
 - [X]   Implement character leveling and stat progression.
-- [ ]   Complete testing of character progression through level 5.
+- [X]   Complete testing of character progression through level 5.
   
 ---
   
