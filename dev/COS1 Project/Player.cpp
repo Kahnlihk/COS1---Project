@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Input.h"
 #include "iostream"
 
 // Initialize the player's starting statistics..
@@ -20,10 +21,12 @@ void Player::CreateCharacter()
 {
 	int choice = 0;
 
+	// Select the character's race..
 	std::cout << "\nSelect your race:\n";
 	std::cout << "1. Human\n";
 	std::cout << "2. Elf\n";
-	std::cin >> choice;
+	
+	choice = Input::GetNumber("Enter your selection: ", 1, 2);
 
 	if (choice == 1)
 	{
@@ -38,7 +41,8 @@ void Player::CreateCharacter()
 	std::cout << "\nSelect your gender:\n";
 	std::cout << "1. Male\n";
 	std::cout << "2. Female\n";
-	std::cin >> choice;
+	
+	choice = Input::GetNumber("Enter your selection: ", 1, 2);
 
 	if (choice == 1)
 	{
@@ -50,8 +54,8 @@ void Player::CreateCharacter()
 	}
 
 	// Enter the character's name..
-	std::cout << "\nEnter character name: ";
-	std::cin >> _name;
+	_name = Input::GetText("\nEnter character name: ");
+
 
 	std::cout << "\nCharacter created successfully!\n";
 }
@@ -63,7 +67,7 @@ void Player::DisplayStats()
 	std::cout << "Name: " << _name << "\n";
 	std::cout << "Race: " << _race << "\n";
 	std::cout << "Gender: " << _gender << "\n";
-	std::cout << "level: " << _level << "\n";
+	std::cout << "Level: " << _level << "\n";
 	std::cout << "Health: " << _health << " / " << _maxHealth << "\n";
 	std::cout << "Experience: " << _experience << "\n";
 	std::cout << "Attack Damage: " << _attackDamage << "\n";
