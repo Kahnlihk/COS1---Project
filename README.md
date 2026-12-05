@@ -8,6 +8,23 @@ Hello my name is Ian J. Campbell. I am a student from Lehi, Utah. I am a Compute
 
 "Born with nothing. Forged through battle. Destined for Legend."
 
+## Current Game Features
+
+- Character creation with race, gender, and name selection.
+- Interactive combat with attack, statistics, and escape options.
+- Character progression from Level 0 through Level 5.
+- Experience rewards for defeating enemies.
+- Increased health and attack damage when leveling up.
+- Reusable input validation and exception handling.
+
+## How to Play
+
+1. Open the project in Visual Studio.
+2. Build and run the program.
+3. Create your character by selecting a race, gender, and name.
+4. Use the main menu to view statistics or fight enemies.
+5. Defeat enemies to earn experience and level up.
+6. Select Exit Game when finished.
 <br>
 
 ## 📢 &nbsp; Weekly Stand Up
@@ -37,7 +54,13 @@ For my next milestone, I plan to focus on character leveling, additional enemies
 
 ### Week 2
 
-My next stand up will go here...
+This week, I worked on improving my combat system, adding character leveling, and preventing errors when players enter something incorrectly.
+
+I still struggle with understanding how my classes, functions, and loops work together. Adding comments, reviewing the Day 3 lecture, and testing my code helped me work through these challenges.
+
+My biggest accomplishment was leveling my character from Level 0 to Level 5 and making sure everything worked as intended. I also learned how to use try/catch and create reusable input validation.
+
+Next week, I want to begin working on my inventory and merchant systems, add more enemies, and eventually introduce boss fights.
 
 ### Week 3
 
@@ -46,3 +69,26 @@ Stay tuned, this stand up is coming soon...
 ### Week 4
 
 My final stand up...
+
+
+---
+
+## Changelog
+
+### Milestone 2 - December 4, 2026
+
+- Implemented interactive combat.
+- Added character leveling from Level 0 through Level 5.
+- Added health and attack damage increases.
+- Implemented reusable input validation and exception handling.
+- Improved menu formatting and error messages.
+- Tested character progression and verified the maximum level restriction.
+- Corrected spelling and formatting errors.
+
+### Milestone 1 - November 30, 2026
+
+- Created Player, Enemy, and Game classes.
+- Implemented character creation.
+- Developed the main menu and basic combat system.
+- Implemented experience rewards.
+- Established the foundation of the game.
