@@ -1,6 +1,7 @@
 #include "Player.h"
 #include "Input.h"
-#include "iostream"
+#include "ConsoleColor.h"
+#include <iostream>
 
 // Initialize the player's starting statistics..
 Player::Player()
@@ -22,9 +23,9 @@ void Player::CreateCharacter()
 	int choice = 0;
 
 	// Select the character's race..
-	std::cout << "\nSelect your race:\n";
-	std::cout << "1. Human\n";
-	std::cout << "2. Elf\n";
+	ConsoleColor::Print("\nSelect your race:\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("1. Human\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("2. Elf\n", ConsoleColor::Ink::Cyan);
 	
 	choice = Input::GetNumber("Enter your selection: ", 1, 2);
 
@@ -38,9 +39,9 @@ void Player::CreateCharacter()
 	}
 
 	// Select the character's gender..
-	std::cout << "\nSelect your gender:\n";
-	std::cout << "1. Male\n";
-	std::cout << "2. Female\n";
+	ConsoleColor::Print("\nSelect your gender:\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("1. Male\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("2. Female\n", ConsoleColor::Ink::Cyan);
 	
 	choice = Input::GetNumber("Enter your selection: ", 1, 2);
 
@@ -67,10 +68,10 @@ void Player::DisplayStats()
 	std::cout << "Name: " << _name << "\n";
 	std::cout << "Race: " << _race << "\n";
 	std::cout << "Gender: " << _gender << "\n";
-	std::cout << "Level: " << _level << "\n";
-	std::cout << "Health: " << _health << " / " << _maxHealth << "\n";
-	std::cout << "Experience: " << _experience << "\n";
-	std::cout << "Attack Damage: " << _attackDamage << "\n";
+	ConsoleColor::Print("Level: " + std::to_string(_level) + "\n", ConsoleColor::Ink::Green);
+	ConsoleColor::Print("Health: " + std::to_string(_health) + " / " + std::to_string(_maxHealth) + "\n", ConsoleColor::Ink::Red);
+	ConsoleColor::Print("Experience: " + std::to_string(_experience) + "\n", ConsoleColor::Ink::Green);
+	ConsoleColor::Print("Attack Damage: " + std::to_string(_attackDamage) + "\n", ConsoleColor::Ink::Yellow);
 	std::cout << "Gold: " << _gold << "\n";
 }
 
