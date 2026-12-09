@@ -106,13 +106,13 @@ void Player::GainExperience(int experience)
 	// Establish the experience required for each level..
 	int requiredExperience = 125 * (_level + 1);
 
-	// Check if the player has enough eperience to level up..
-	if (_experience >= requiredExperience && _level < 5)
+	// Allow multiple level-ups from a single experience reward..
+	while (_experience >= requiredExperience && _level < 5)
 	{
 		_experience -= requiredExperience;
 		_level++;
 
-		// Increase the player's statisitics after leveling up..
+		// Increase the player's statistics after leveling up..
 		_maxHealth += 20;
 		_health = _maxHealth;
 		_attackDamage += 5;
@@ -124,5 +124,8 @@ void Player::GainExperience(int experience)
 		ConsoleColor::Print("Maximum Health increased by 20!\n", ConsoleColor::Ink::Red);
 		ConsoleColor::Print("Attack Damage increased by 5!\n", ConsoleColor::Ink::Yellow);
 		ConsoleColor::Print("Health fully restored!\n", ConsoleColor::Ink::Red);
+
+		// Recalculate the experience required for the next level..
+		requiredExperience = 125 * (_level + 1);
 	}
 }
