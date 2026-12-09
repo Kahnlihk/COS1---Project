@@ -118,11 +118,11 @@ void Player::GainExperience(int experience)
 		_attackDamage += 5;
 
 		// Notify the player that they have leveled up..
-		std::cout << "===== LEVEL UP =====\n";
-		std::cout << "Congratulations, " << _name << "!\n";
-		std::cout << "You have reached Level " << _level << "!\n";
-		std::cout << "Maximum Health increased by 20!\n";
-		std::cout << "Attack Damage increased by 5!\n";
-		std::cout << "Health fully restored!\n";
+		ConsoleColor::Print("\n===== LEVEL UP =====\n", ConsoleColor::Ink::Gold);
+		ConsoleColor::Print("Congratulations, " + _name + "!\n", ConsoleColor::Ink::Gold);
+		ConsoleColor::Print("You have reached Level " + std::to_string(_level) + "!\n", ConsoleColor::Ink::Gold);
+		ConsoleColor::Print("Maximum Health increased by 20!\n", ConsoleColor::Ink::Red);
+		ConsoleColor::Print("Attack Damage increased by 5!\n", ConsoleColor::Ink::Yellow);
+		ConsoleColor::Print("Health fully restored!\n", ConsoleColor::Ink::Red);
 	}
 }

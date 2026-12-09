@@ -6,115 +6,139 @@
 // Start the game and create the player's character..
 void Game::Run()
 {
-	int choice = 0;
+    int choice = 0;
 
-	std::cout << "DarkLord: Reckoning of the Realms\n";
-	std::cout << "Born with nothing. Forged through battle. Destined for legend.\n";
+    std::cout << "DarkLord: Reckoning of the Realms\n";
+    std::cout << "Born with nothing. Forged through battle. Destined for legend.\n";
 
-	_player.CreateCharacter();
+    _player.CreateCharacter();
 
-	// Repeat the menu until the player exits or dies..
-	while (choice != 3 && _player.GetHealth() > 0)
-	{
-		DisplayMenu();
+    // Repeat the menu until the player exits or dies..
+    while (choice != 3 && _player.GetHealth() > 0)
+    {
+        DisplayMenu();
 
-		// validate the player's main menu selection..
-		choice = Input::GetNumber("Enter your selection: ", 1, 3);
+        // Validate the player's main menu selection..
+        choice = Input::GetNumber("Enter your selection: ", 1, 3);
 
-		switch (choice)
-		{
-		case 1:
-			_player.DisplayStats();
-			break;
+        switch (choice)
+        {
+        case 1:
+            _player.DisplayStats();
+            break;
 
-		case 2:
-			FightEnemy();
-			break;
+        case 2:
+            FightEnemy();
+            break;
 
-		case 3:
-			std::cout << "\nThank you for playing!\n";
-			break;
-		}
-	}
+        case 3:
+            std::cout << "\nThank you for playing!\n";
+            break;
+        }
+    }
 }
 
 // Display the main game menu..
 void Game::DisplayMenu()
 {
-	ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
-	ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
-	ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
-	ConsoleColor::Print("3. Exit Game\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("3. Exit Game\n", ConsoleColor::Ink::Magenta);
+}
+
+// Display the combat menu..
+void Game::DisplayCombatMenu()
+{
+    ConsoleColor::Print("\n===== Combat Menu =====\n", ConsoleColor::Ink::Pink);
+    ConsoleColor::Print("1. Attack Enemy\n", ConsoleColor::Ink::Pink);
+    ConsoleColor::Print("2. View Character Statistics\n", ConsoleColor::Ink::Pink);
+    ConsoleColor::Print("3. Attempt to Escape\n", ConsoleColor::Ink::Pink);
+}
+
+// Handle player and enemy attacks..
+void Game::ProcessCombatTurn(Enemy& enemy)
+{
+    // Apply the player's attack damage to the enemy..
+    enemy.TakeDamage(_player.GetAttackDamage());
+
+    ConsoleColor::Print("\nYou attack the enemy!\n", ConsoleColor::Ink::Blue);
+    ConsoleColor::Print("Damage dealt: " + std::to_string(_player.GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
+
+    // Allow the enemy to attack if it is still alive..
+    if (enemy.GetHealth() > 0)
+    {
+        _player.TakeDamage(enemy.GetAttackDamage());
+
+        ConsoleColor::Print("The enemy attacks you!\n", ConsoleColor::Ink::Blue);
+        ConsoleColor::Print("Damage received: " + std::to_string(enemy.GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
+    }
+}
+
+// Display player and enemy health..
+void Game::DisplayCombatHealth(Enemy& enemy)
+{
+    ConsoleColor::Print("Player Health: " + std::to_string(_player.GetHealth()) + "\n", ConsoleColor::Ink::Red);
+    ConsoleColor::Print("Enemy Health: " + std::to_string(enemy.GetHealth()) + "\n", ConsoleColor::Ink::Red);
+}
+
+// Handle combat victory or defeat..
+void Game::ResolveCombat(Enemy& enemy)
+{
+    // Reward the player for defeating the enemy..
+    if (enemy.GetHealth() == 0)
+    {
+        _player.GainExperience(enemy.GetExperienceReward());
+
+        ConsoleColor::Print("\nEnemy defeated!\n", ConsoleColor::Ink::Green);
+        ConsoleColor::Print("Experience earned: " + std::to_string(enemy.GetExperienceReward()) + "\n", ConsoleColor::Ink::Green);
+    }
+    else
+    {
+        ConsoleColor::Print("\nYou have been defeated. Game Over!\n", ConsoleColor::Ink::Red);
+    }
 }
 
 // Handle combat between the player and an enemy..
 void Game::FightEnemy()
 {
-	Enemy enemy;
+    Enemy enemy;
 
-	// Store the player's combat selection..
-	int combatChoice = 0;
-	
-	ConsoleColor::Print("\nYou encountered an " + enemy.GetName() + "!\n", ConsoleColor::Ink::Blue);
+    // Store the player's combat selection..
+    int combatChoice = 0;
 
-	// Continue fighting until the player or enemy dies..
-	while (_player.GetHealth() > 0 && enemy.GetHealth() > 0)
-	{
+    ConsoleColor::Print("\nYou encountered an " + enemy.GetName() + "!\n", ConsoleColor::Ink::Blue);
 
-		// Display the combat menu..
-		ConsoleColor::Print("\n===== Combat Menu =====\n", ConsoleColor::Ink::Pink);
-		ConsoleColor::Print("1. Attack Enemy\n", ConsoleColor::Ink::Pink);
-		ConsoleColor::Print("2. View Character Statistics\n", ConsoleColor::Ink::Pink);
-		ConsoleColor::Print("3. Attempt to Escape\n", ConsoleColor::Ink::Pink);
+    // Continue fighting until the player or enemy dies..
+    while (_player.GetHealth() > 0 && enemy.GetHealth() > 0)
+    {
+        // Display the combat menu..
+        DisplayCombatMenu();
 
-		// Validate the player's combat selection..
-		combatChoice = Input::GetNumber("Enter your selection: ", 1, 3);
+        // Validate the player's combat selection..
+        combatChoice = Input::GetNumber("Enter your selection: ", 1, 3);
 
-		// Allow the player to view their character statistics..
-		if (combatChoice == 2)
-		{
-			_player.DisplayStats();
-			continue;
-		}
+        // Allow the player to view their character statistics..
+        if (combatChoice == 2)
+        {
+            _player.DisplayStats();
+            continue;
+        }
 
-		// Allow the player to escape from combat..
-		if (combatChoice == 3)
-		{
-			ConsoleColor::Print("\nYou escaped from combat!\n", ConsoleColor::Ink::Purple);
-			return;
-		}
-		
-		// Apply the player's attack damage to the enemy..
-		enemy.TakeDamage(_player.GetAttackDamage());
+        // Allow the player to escape from combat..
+        if (combatChoice == 3)
+        {
+            ConsoleColor::Print("\nYou escaped from combat!\n", ConsoleColor::Ink::Purple);
+            return;
+        }
 
-		ConsoleColor::Print("\nYou attack the enemy!\n", ConsoleColor::Ink::Blue);
-		ConsoleColor::Print("Damage dealt: " + std::to_string(_player.GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
+        // Handle player and enemy attacks..
+        ProcessCombatTurn(enemy);
 
-		std::cout << "\nYou punch the enemy for " << _player.GetAttackDamage() << " damage.\n";
+        // Display player and enemy health..
+        DisplayCombatHealth(enemy);
+    }
 
-		// Allow the enemy to attack if it is still alive..
-		if (enemy.GetHealth() > 0)
-		{
-			_player.TakeDamage(enemy.GetAttackDamage());
-
-			ConsoleColor::Print("The enemy attacks you!\n", ConsoleColor::Ink::Blue);
-			ConsoleColor::Print("Damage received: " + std::to_string(enemy.GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
-		}
-		ConsoleColor::Print("Player Health: " + std::to_string(_player.GetHealth()) + "\n", ConsoleColor::Ink::Red);
-		ConsoleColor::Print("Enemy Health: " + std::to_string(enemy.GetHealth()) + "\n", ConsoleColor::Ink::Red);
-	}
-
-	// Reward the player for defeating the enemy..
-	if (enemy.GetHealth() == 0)
-	{
-		_player.GainExperience(enemy.GetExperienceReward());
-
-		ConsoleColor::Print("\nEnemy defeated!\n", ConsoleColor::Ink::Green);
-		ConsoleColor::Print("Experience earned: " + std::to_string(enemy.GetExperienceReward()) + "\n", ConsoleColor::Ink::Green);
-	}
-	else
-	{
-		ConsoleColor::Print("\nYou have been defeated. Game Over!\n", ConsoleColor::Ink::Red);
-	}
+    // Handle combat victory or defeat..
+    ResolveCombat(enemy);
 }
-
