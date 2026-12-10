@@ -21,7 +21,8 @@ public:
         White,
         Purple,
         Magenta,
-        Gold
+        Gold,
+        Orange
     };
 
     // Print text using the selected color..
@@ -78,6 +79,10 @@ public:
 
         default:
             std::cout << "\033[0m";
+            break;
+        
+        case Ink::Orange:
+            std::cout << "\033[38;2;255;165;0m";
             break;
         }
 

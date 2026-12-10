@@ -129,3 +129,30 @@ void Player::GainExperience(int experience)
 		requiredExperience = 125 * (_level + 1);
 	}
 }
+
+// Add an item to the player's inventory..
+void Player::AddItem(const Item& item)
+{
+	_inventory.push_back(item);
+}
+
+// Display the player's current inventory..
+void Player::DisplayInventory() const
+{
+	ConsoleColor::Print("\n===== Player Inventory =====\n", ConsoleColor::Ink::Orange);
+
+	if (_inventory.empty())
+	{
+		ConsoleColor::Print("Your inventory is empty.\n", ConsoleColor::Ink::Orange);
+		return;
+	}
+
+	// Display each item stored in the inventory..
+	for (const Item& item : _inventory)
+	{
+		ConsoleColor::Print(item.GetName() + " | Type: " + item.GetType() +   " | Value: " + 
+			std::to_string(item.GetValue()) + " Gold\n", ConsoleColor::Ink::Orange);
+	}
+
+	ConsoleColor::Print("Total Items: " + std::to_string(_inventory.size()) + "\n", ConsoleColor::Ink::Orange);
+}

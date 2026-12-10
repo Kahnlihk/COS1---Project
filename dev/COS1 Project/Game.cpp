@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "Input.h"
 #include "ConsoleColor.h"
+#include "Loot.h"
 #include <iostream>
 
 // Start the game and create the player's character..
@@ -14,12 +15,12 @@ void Game::Run()
     _player.CreateCharacter();
 
     // Repeat the menu until the player exits or dies..
-    while (choice != 3 && _player.GetHealth() > 0)
+    while (choice != 4 && _player.GetHealth() > 0)
     {
         DisplayMenu();
 
         // Validate the player's main menu selection..
-        choice = Input::GetNumber("Enter your selection: ", 1, 3);
+        choice = Input::GetNumber("Enter your selection: ", 1, 4);
 
         switch (choice)
         {
@@ -32,6 +33,10 @@ void Game::Run()
             break;
 
         case 3:
+            _player.DisplayInventory();
+            break;
+
+        case 4:
             std::cout << "\nThank you for playing!\n";
             break;
         }
@@ -44,7 +49,8 @@ void Game::DisplayMenu()
     ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
-    ConsoleColor::Print("3. Exit Game\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("3. View Inventory\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("4. Exit Game\n", ConsoleColor::Ink::Magenta);
 }
 
 // Display the combat menu..
@@ -92,6 +98,13 @@ void Game::ResolveCombat(Enemy& enemy)
 
         ConsoleColor::Print("\nEnemy defeated!\n", ConsoleColor::Ink::Green);
         ConsoleColor::Print("Experience earned: " + std::to_string(enemy.GetExperienceReward()) + "\n", ConsoleColor::Ink::Green);
+    
+        // Generate loot and add it to the player's inventory..
+        Item loot = Loot::GenerateLoot();
+        _player.AddItem(loot);
+
+        // Notify the player of the loot received..
+        ConsoleColor::Print("Loot received: " + loot.GetName() + "\n", ConsoleColor::Ink::Orange);
     }
     else
     {

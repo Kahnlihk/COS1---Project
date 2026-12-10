@@ -1,5 +1,8 @@
 #pragma once
 #include <string>
+#include <vector>
+#include "Item.h"
+
 
 class Player
 {
@@ -17,6 +20,9 @@ private:
 	int _attackDamage;
 	int _gold;
 
+	// Store the player's inventory items..
+	std::vector<Item> _inventory;
+
 public:
 	// Default constructor..
 	Player();
@@ -30,4 +36,8 @@ public:
 	int GetHealth();
 	void TakeDamage(int damage);
 	void GainExperience(int experience);
+
+	// Manage the player's inventory..
+	void AddItem(const Item& item);
+	void DisplayInventory() const;
 };
