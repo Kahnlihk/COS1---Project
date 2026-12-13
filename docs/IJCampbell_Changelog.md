@@ -11,6 +11,44 @@ This changelog documents the development, improvements, corrections, and testing
 ---
 
 ## Milestone 3 - Refactoring and Development
+
+**December 12, 2026**
+
+### Added
+
+- Implemented an inventory system using vectors.
+- Incorporated meaningful pointer usage.
+- Created Item and Loot classes.
+- Implemented randomized loot rewards.
+- Added Iron Swords, Leather Armor, and Alien Claws.
+- Implemented gold rewards for defeating enemies.
+- Developed weapon and armor equipment slots.
+- Added equipment viewing, equipping, and unequipping options.
+- Implemented weapon attack bonuses and armor defense bonuses.
+
+### Improved
+
+- Expanded the main menu to support inventory and equipment management.
+- Improved interaction between the Player, Enemy, Item, Loot, and Game classes.
+- Implemented automatic inventory management when equipping and unequipping items.
+- Updated character statistics to include equipped weapon bonuses.
+- Corrected combat messages to display damage received after armor protection.
+- Improved equipment selection and input validation.
+
+### Testing and Verification
+
+- Successfully built and tested the updated program.
+- Verified randomized loot and gold rewards.
+- Verified inventory item retention.
+- Successfully equipped and unequipped weapons and armor.
+- Verified weapon attack bonuses increased combat damage.
+- Verified armor reduced incoming damage from 5 to 2.
+- Verified character statistics reflected equipped weapon bonuses.
+- Verified invalid selections and non-equippable items were rejected.
+- Committed and pushed development changes to the dev branch.
+
+---
+
 **December 9, 2026**
 
 ### Added
@@ -48,6 +86,7 @@ I implemented Kari Asphodel's recommendation to support multiple level-ups from 
 ---
 
 ## Milestone 2 - Prototype Development
+
 **December 4, 2026**
 
 ### Added
@@ -77,11 +116,12 @@ I implemented Kari Asphodel's recommendation to support multiple level-ups from 
 
 ## Upcoming Development
 
-- [ ] Implement meaningful vector usage.
-- [ ] Implement meaningful pointer usage.
-- [ ] Develop an inventory system.
-- [ ] Develop an equipment system.
+- [x] Implement meaningful vector usage.
+- [x] Implement meaningful pointer usage.
+- [x] Develop an inventory system.
+- [x] Develop an equipment system.
+- [x] Implement gold rewards.
 - [ ] Develop a merchant system.
+- [ ] Implement item purchasing and selling.
 - [ ] Introduce additional enemy types.
 - [ ] Implement boss encounters.
-- [ ] Implement gold rewards and purchasing.
