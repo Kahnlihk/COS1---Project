@@ -15,12 +15,12 @@ void Game::Run()
     _player.CreateCharacter();
 
     // Repeat the menu until the player exits or dies..
-    while (choice != 4 && _player.GetHealth() > 0)
+    while (choice != 7 && _player.GetHealth() > 0)
     {
         DisplayMenu();
 
         // Validate the player's main menu selection..
-        choice = Input::GetNumber("Enter your selection: ", 1, 4);
+        choice = Input::GetNumber("Enter your selection: ", 1, 7);
 
         switch (choice)
         {
@@ -37,6 +37,18 @@ void Game::Run()
             break;
 
         case 4:
+            _player.DisplayEquipment();
+            break;
+
+        case 5:
+            _player.EquipItem();
+            break;
+
+        case 6:
+            _player.UnequipItem();
+            break;
+
+        case 7:
             std::cout << "\nThank you for playing!\n";
             break;
         }
@@ -50,7 +62,10 @@ void Game::DisplayMenu()
     ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("3. View Inventory\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("4. Exit Game\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("4. View Equipped Items\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("5. Equip Item\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("6. Unequip Item\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("7. Exit Game\n", ConsoleColor::Ink::Magenta);
 }
 
 // Display the combat menu..
@@ -74,10 +89,16 @@ void Game::ProcessCombatTurn(Enemy& enemy)
     // Allow the enemy to attack if it is still alive..
     if (enemy.GetHealth() > 0)
     {
+        // Record the player's health before the enemy attacks..
+        int previousHealth = _player.GetHealth();
+
         _player.TakeDamage(enemy.GetAttackDamage());
 
+        // Calculate the actual damage received after armor protection..
+        int actualDamage = previousHealth - _player.GetHealth();
+
         ConsoleColor::Print("The enemy attacks you!\n", ConsoleColor::Ink::Blue);
-        ConsoleColor::Print("Damage received: " + std::to_string(enemy.GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
+        ConsoleColor::Print("Damage received: " + std::to_string(actualDamage) + "\n", ConsoleColor::Ink::Yellow);
     }
 }
 

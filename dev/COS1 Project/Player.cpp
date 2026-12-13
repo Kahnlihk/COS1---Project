@@ -71,17 +71,25 @@ void Player::DisplayStats()
 	ConsoleColor::Print("Level: " + std::to_string(_level) + "\n", ConsoleColor::Ink::Green);
 	ConsoleColor::Print("Health: " + std::to_string(_health) + " / " + std::to_string(_maxHealth) + "\n", ConsoleColor::Ink::Red);
 	ConsoleColor::Print("Experience: " + std::to_string(_experience) + "\n", ConsoleColor::Ink::Green);
-	ConsoleColor::Print("Attack Damage: " + std::to_string(_attackDamage) + "\n", ConsoleColor::Ink::Yellow);
+	ConsoleColor::Print("Attack Damage: " + std::to_string(GetAttackDamage()) + "\n", ConsoleColor::Ink::Yellow);
 	std::cout << "Gold: " << _gold << "\n";
 }
 
-// Return the player's attack damage..
+// Return the player's total attack damage..
 int Player::GetAttackDamage()
 {
-	return _attackDamage;
+	int totalDamage = _attackDamage;
+
+	// Apply the equipped weapon's attack bonus..
+	if (_equippedWeapon.has_value())
+	{
+		totalDamage += _equippedWeapon->GetAttackBonus();
+	}
+
+	return totalDamage;
 }
 
-// Return the plyer's remaining health..
+// Return the player's remaining health..
 int Player::GetHealth()
 {
 	return _health;
@@ -90,8 +98,21 @@ int Player::GetHealth()
 // Reduce the player's health when attacked..
 void Player::TakeDamage(int damage)
 {
+	// Apply the equipped armor's defense bonus..
+	if (_equippedArmor.has_value())
+	{
+		damage -= _equippedArmor->GetDefenseBonus();
+	}
+
+	// Prevent negative damage from restoring health..
+	if (damage < 0)
+	{
+		damage = 0;
+	}
+
 	_health -= damage;
 
+	// Prevent the player's helth from falling below zero..
 	if (_health < 0)
 	{
 		_health = 0;
@@ -161,4 +182,160 @@ void Player::DisplayInventory() const
 void Player::AddGold(int amount)
 {
 	_gold += amount;
+}
+
+// Allow the player to equip an inventory item..
+void Player::EquipItem()
+{
+	if (_inventory.empty())
+	{
+		ConsoleColor::Print("\nYour inventory is empty.\n", ConsoleColor::Ink::Orange);
+		return;
+	}
+
+	ConsoleColor::Print("\n===== Equip Item =====\n", ConsoleColor::Ink::Orange);
+
+	// Display the available inventory items..
+	for (size_t i = 0; i < _inventory.size(); i++)
+	{
+		const Item& item = _inventory[i];
+
+		ConsoleColor::Print(std::to_string(i + 1) + ". " +
+			item.GetName() + " | Type: " + item.GetType() +
+			" | Attack: +" + std::to_string(item.GetAttackBonus()) +
+			" | Defense: +" + std::to_string(item.GetDefenseBonus()) +
+			"\n", ConsoleColor::Ink::Orange);
+	}
+
+	// Allow the player to cancel the selection..
+	std::cout << "0. Cancel\n";
+
+	int choice = Input::GetNumber("Select an item: ", 0, static_cast<int>(_inventory.size()));
+
+	if (choice == 0)
+	{
+		return;
+	}
+
+	// Copy the selected inventory item..
+	Item selectedItem = _inventory[choice - 1];
+
+	// Verify that the selected item can be equipped..
+	if (selectedItem.GetType() != "Weapon" && selectedItem.GetType() != "Armor")
+	{
+		ConsoleColor::Print("\nThis item cannot be equipped. \n", ConsoleColor::Ink::Red);
+		return;
+	}
+
+	// Remove the selected item from the inventory..
+	_inventory.erase(_inventory.begin() + choice - 1);
+
+	// Equip the selected weapon..
+	if (selectedItem.GetType() == "Weapon")
+	{
+		if (_equippedWeapon.has_value())
+		{
+			AddItem(_equippedWeapon.value());
+		}
+
+		_equippedWeapon = selectedItem;
+	}
+
+	// Equip the selected armor..
+	else
+	{
+		if (_equippedArmor.has_value())
+		{
+			AddItem(_equippedArmor.value());
+		}
+
+		_equippedArmor = selectedItem;
+	}
+
+	ConsoleColor::Print("\nEquipped: " + selectedItem.GetName() + "\n", ConsoleColor::Ink::Green);
+}
+
+// Allow the player to unequip an equipped item..
+void Player::UnequipItem()
+{
+	ConsoleColor::Print("\n===== Unequip Item =====\n", ConsoleColor::Ink::Orange);
+
+	// Display the available equipment slots..
+	ConsoleColor::Print("1. Weapon\n", ConsoleColor::Ink::Orange);
+	ConsoleColor::Print("2. Armor\n", ConsoleColor::Ink::Orange);
+	std::cout << "0. Cancel\n";
+
+	int choice = Input::GetNumber("Enter your selection: ", 0, 2);
+
+	// Allow the player to cancel the selection..
+	if (choice == 0)
+	{
+		return;
+	}
+
+	// Unequip the player's weapon..
+	if (choice == 1)
+	{
+		if (_equippedWeapon.has_value())
+		{
+			AddItem(_equippedWeapon.value());
+
+			ConsoleColor::Print("\nUnequipped: " +
+				_equippedWeapon->GetName() + "\n", ConsoleColor::Ink::Green);
+
+			_equippedWeapon.reset();
+		}
+		else
+		{
+			ConsoleColor::Print("\nNo weapon equipped.\n", ConsoleColor::Ink::Red);
+		}
+	}
+
+	// Unequip the player's armor..
+	else
+	{
+		if (_equippedArmor.has_value())
+		{
+			AddItem(_equippedArmor.value());
+
+			ConsoleColor::Print("\nUnequipped: " +
+				_equippedArmor->GetName() + "\n", ConsoleColor::Ink::Green);
+
+			_equippedArmor.reset();
+		}
+		else
+		{
+			ConsoleColor::Print("\nNo armor equipped.\n", ConsoleColor::Ink::Red);
+		}
+	}
+}
+
+// Display the player's currently equipped items..
+void Player::DisplayEquipment() const
+{
+	ConsoleColor::Print("\n===== Equipped Items =====\n", ConsoleColor::Ink::Orange);
+
+	// Display the player's equipped weapon..
+	if (_equippedWeapon.has_value())
+	{
+		ConsoleColor::Print("Weapon: " + _equippedWeapon->GetName() +
+			" | Attack: +" + std::to_string(_equippedWeapon->GetAttackBonus()) +
+			"\n", ConsoleColor::Ink::Orange);
+	}
+	else
+	{
+		ConsoleColor::Print("Weapon: None\n", ConsoleColor::Ink::Orange);
+	}
+
+	// Display the player's equipped armor..
+	if (_equippedArmor.has_value())
+	{
+		ConsoleColor::Print("Armor: " + _equippedArmor->GetName() +
+			" | Defense: +" + std::to_string(_equippedArmor->GetDefenseBonus()) +
+			"\n", ConsoleColor::Ink::Orange);
+	}
+	else
+	{
+		ConsoleColor::Print("Armor: None\n", ConsoleColor::Ink::Orange);
+	}
 }
