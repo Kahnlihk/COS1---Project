@@ -11,6 +11,7 @@ private:
 	int _health;
 	int _attackDamage;
 	int _experienceReward;
+	int _goldReward;
 
 public:
 	// Default constructor..
@@ -21,6 +22,7 @@ public:
 	int GetHealth();
 	int GetAttackDamage();
 	int GetExperienceReward();
+	int GetGoldReward();
 
 	// Reduce the enemy's health when attacked..
 	void TakeDamage(int damage);

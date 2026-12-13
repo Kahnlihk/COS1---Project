@@ -156,3 +156,9 @@ void Player::DisplayInventory() const
 
 	ConsoleColor::Print("Total Items: " + std::to_string(_inventory.size()) + "\n", ConsoleColor::Ink::Orange);
 }
+
+// Increase the player's accumulated gold..
+void Player::AddGold(int amount)
+{
+	_gold += amount;
+}

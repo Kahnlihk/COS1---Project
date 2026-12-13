@@ -99,6 +99,12 @@ void Game::ResolveCombat(Enemy& enemy)
         ConsoleColor::Print("\nEnemy defeated!\n", ConsoleColor::Ink::Green);
         ConsoleColor::Print("Experience earned: " + std::to_string(enemy.GetExperienceReward()) + "\n", ConsoleColor::Ink::Green);
     
+        // Award gold to the player for defeating the enemy..
+        _player.AddGold(enemy.GetGoldReward());
+
+        // Notify the player of the gold received..
+        ConsoleColor::Print("Gold earned: " + std::to_string(enemy.GetGoldReward()) + "\n", ConsoleColor::Ink::Gold);
+
         // Generate loot and add it to the player's inventory..
         Item loot = Loot::GenerateLoot();
         _player.AddItem(loot);
