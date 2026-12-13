@@ -37,11 +37,29 @@ For my next milestone, I plan to focus on character leveling, additional enemies
 
 ### Week 2
 
-My next stand up will go here...
+**Overview:** I worked on input validation, interactive combat, and character leveling.
+
+**Challenges:** I sometimes get confused with my classes and loops. Adding comments helps me stay on track.
+
+**Accomplishments:** I completed my planned features and successfully tested character leveling through level 2.
+
+**Next Steps:** Improve input validation, test through level 5, and begin planning my inventory system.
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+Week 3 – End-of-Week Stand-Up
+
+Overview: This week, I worked on combat refactoring, color-coded console output, character progression, inventory, equipment, and gold rewards.
+
+Improvements: I implemented vectors, pointers, randomized loot, and the ability to equip and unequip weapons and armor. I also improved and successfully tested my input validation.
+
+Challenges: My biggest challenges were reorganizing my combat system and ensuring equipment bonuses were calculated correctly. Frequent builds and testing helped me identify and correct these issues.
+
+Accomplishments: I improved my understanding of vectors, pointers, and how classes communicate with one another. I successfully tested my inventory, equipment, combat rewards, and input validation.
+
+Feedback: I would appreciate recommendations on improving my inventory and equipment systems as my game continues to expand.
+
+Next Steps: Develop the merchant system, implement purchasing and selling, and add additional enemies and boss encounters.
 
 ### Week 4
 
