@@ -7,6 +7,7 @@ Enemy::Enemy()
 	_health = 30;
 	_attackDamage = 5;
 	_experienceReward = 25;
+	_goldReward = 2;
 }
 
 // Return the enenmy's name..
@@ -42,4 +43,10 @@ void Enemy::TakeDamage(int damage)
 int Enemy::GetHealth()
 {
 	return _health;
+}
+
+// Return the gold earned for defeating the enemy..
+int Enemy::GetGoldReward()
+{
+	return _goldReward;
 }

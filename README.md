@@ -54,17 +54,29 @@ For my next milestone, I plan to focus on character leveling, additional enemies
 
 ### Week 2
 
-This week, I worked on improving my combat system, adding character leveling, and preventing errors when players enter something incorrectly.
+**Overview:** This week, I worked on improving my combat system, adding character leveling, and preventing errors when players enter something incorrectly.
 
-I still struggle with understanding how my classes, functions, and loops work together. Adding comments, reviewing the Day 3 lecture, and testing my code helped me work through these challenges.
+**Challenges:** I still struggle with understanding how my classes, functions, and loops work together. Adding comments, reviewing the Day 3 lecture, and testing my code helped me work through these challenges.
 
-My biggest accomplishment was leveling my character from Level 0 to Level 5 and making sure everything worked as intended. I also learned how to use try/catch and create reusable input validation.
+**Accomplishments:** My biggest accomplishment was leveling my character from Level 0 to Level 5 and making sure everything worked as intended. I also learned how to use try/catch and create reusable input validation.
 
-Next week, I want to begin working on my inventory and merchant systems, add more enemies, and eventually introduce boss fights.
+**Next Steps:** Next week, I want to begin working on my inventory and merchant systems, add more enemies, and eventually introduce boss fights.
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+Week 3 – End-of-Week Stand-Up
+
+Overview: This week, I worked on combat refactoring, color-coded console output, character progression, inventory, equipment, and gold rewards.
+
+Improvements: I implemented vectors, pointers, randomized loot, and the ability to equip and unequip weapons and armor. I also improved and successfully tested my input validation.
+
+Challenges: My biggest challenges were reorganizing my combat system and ensuring equipment bonuses were calculated correctly. Frequent builds and testing helped me identify and correct these issues.
+
+Accomplishments: I improved my understanding of vectors, pointers, and how classes communicate with one another. I successfully tested my inventory, equipment, combat rewards, and input validation.
+
+Feedback: I would appreciate recommendations on improving my inventory and equipment systems as my game continues to expand.
+
+Next Steps: Develop the merchant system, implement purchasing and selling, and add additional enemies and boss encounters.
 
 ### Week 4
 
