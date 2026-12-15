@@ -436,3 +436,42 @@ void Player::DisplayEquipment() const
 		ConsoleColor::Print("Armor: None\n", ConsoleColor::Ink::Orange);
 	}
 }
+
+// Return the player's available gold..
+int Player::GetGold() const
+{
+	return _gold;
+}
+
+// Deduct gold after verifying sufficient funds..
+bool Player::SpendGold(int amount)
+{
+	// Prevent invalid transactions and insufficient funds..
+	if (amount <= 0 || amount > _gold)
+	{
+		return false;
+	}
+	
+	// Deduct the purchase price from the player's gold..
+	_gold -= amount;
+
+	// Confirm the transaction was successful..
+	return true;
+}
+
+// Return the player's inventory without copying or modifying it..
+const std::vector<Item>& Player::GetInventory() const
+{
+	return _inventory;
+}
+
+// Remove an item from the player's inventory..
+void Player::RemoveItem(size_t index)
+{
+	// Verify that the selected inventory index is valid..
+	if (index < _inventory.size())
+	{
+		// Remove the selected item from the inventory vector..
+		_inventory.erase(_inventory.begin() + index);
+	}
+}

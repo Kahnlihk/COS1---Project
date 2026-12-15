@@ -1,12 +1,16 @@
 #pragma once
 #include "Player.h"
 #include "Enemy.h"
+#include "Merchant.h"
 
 class Game
 {
 private:
 	// Store the player's character..
 	Player _player;
+
+	// Store the game's merchant..
+	Merchant _merchant;
 
 	// Display the game menu..(
 	void DisplayMenu();

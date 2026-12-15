@@ -15,12 +15,12 @@ void Game::Run()
     _player.CreateCharacter();
 
     // Repeat the menu until the player exits or dies..
-    while (choice != 4 && _player.GetHealth() > 0)
+    while (choice != 5 && _player.GetHealth() > 0)
     {
         DisplayMenu();
 
         // Validate the player's main menu selection..
-        choice = Input::GetNumber("Enter your selection: ", 1, 4);
+        choice = Input::GetNumber("Enter your selection: ", 1, 5);
 
         switch (choice)
         {
@@ -37,6 +37,10 @@ void Game::Run()
             break;
 
         case 4:
+            _merchant.OpenShop(_player);
+            break;
+
+        case 5:
             std::cout << "\nThank you for playing!\n";
             break;
         }
@@ -44,14 +48,14 @@ void Game::Run()
 }
 
 // Display the main game menu..
-// Display the main game menu..
 void Game::DisplayMenu()
 {
     ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("3. Inventory Management\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("4. Exit Game\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("4. Visit Merchant\n", ConsoleColor::Ink::Gold);
+    ConsoleColor::Print("5. Exit Game\n", ConsoleColor::Ink::Magenta);
 }
 
 // Display the player's inventory menu..
