@@ -12,9 +12,15 @@ Item Loot::GenerateLoot()
 	int roll = distribution(generator);
 
 	// Award an Alien Claw..
-	if (roll <= 60)
+	if (roll <= 40)
 	{
 		return Item("Alien Claw", "Loot", 5);
+	}
+
+	// Award a Health Potion..
+	else if (roll <= 60)
+	{
+		return Item("Health Potion", "Consumable", 10, 0, 0, 30);
 	}
 	
 	// Award an Iron Sword..

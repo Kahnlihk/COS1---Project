@@ -14,8 +14,8 @@ private:
 	int _goldReward;
 
 public:
-	// Default constructor..
-	Enemy();
+	// Initialize the enemy based on the player's current level..
+	Enemy(int playerlevel = 0);
 
 	// Return the enemy's information..
 	std::string GetName();

@@ -2,13 +2,14 @@
 
 // Initialize the item's information..
 Item::Item(const std::string& name, const std::string& type, int value,
-	int attackBonus, int defenseBonus)
+	int attackBonus, int defenseBonus, int healingAmount)
 {
 	_name = name;
 	_type = type;
 	_value = value;
 	_attackBonus = attackBonus;
 	_defenseBonus = defenseBonus;
+	_healingAmount = healingAmount;
 }
 
 // Return the item's name..
@@ -39,4 +40,10 @@ int Item::GetAttackBonus() const
 int Item::GetDefenseBonus() const
 {
 	return _defenseBonus;
+}
+
+// Return the item's healing value..
+int Item::GetHealingAmount() const
+{
+	return _healingAmount;
 }
