@@ -80,13 +80,59 @@ Next Steps: Develop the merchant system, implement purchasing and selling, and a
 
 ### Week 4
 
-My final stand up...
+Week 4 - Final Stand Up
+
+**Overview**
+
+This week, I completed the development of DarkLord: Reckoning of the Realms. I implemented a merchant system, expanded my inventory system, added health potions, introduced additional enemies, and completed the final boss encounter.
+
+**Project Wrap-Up**
+
+I improved menu navigation, input validation, and combat functionality. I successfully tested my game from character creation through defeating DarkLord. I also updated my documentation, changelog, and GitHub project board.
+
+**Challenges**
+
+One of my biggest challenges was getting my inventory, merchant, and combat systems to work together. I overcame this by testing each feature individually before testing them together.
+
+**Biggest Takeaway**
+
+The most valuable thing I learned was how to break a large project into smaller, more manageable tasks. I have also become more comfortable using GitHub and organizing my code into separate classes.
+
+**Future Development**
+
+I would like to continue developing DarkLord by adding more character races, classes, enemies, bosses, quests, weapons, and armor. Eventually, I would like to develop it beyond a console-based game.
 
 
 ---
 
 ## Changelog
 
+### Milestone 4 - December 14, 2026
+
+- Implemented the merchant system.
+- Added the ability to purchase and sell items.
+- Expanded inventory management and menu navigation.
+- Implemented health potions inside and outside combat.
+- Added Orichalcum weapons and armor.
+- Implemented level-based enemy progression.
+- Introduced DarkLord as the final boss.
+- Implemented victory and Game Over conditions.
+- Improved input validation and error handling.
+- Completed final gameplay testing and verification.
+
+### Milestone 3 - December 12, 2026
+
+- Implemented color-coded console output.
+- Expanded the interactive combat menu.
+- Refactored combat into separate functions.
+- Implemented gold rewards for defeating enemies.
+- Developed an inventory system using vectors.
+- Implemented randomized loot rewards.
+- Added weapon and armor equipment slots.
+- Implemented equipping, unequipping, and replacing equipment.
+- Added weapon attack and armor defense bonuses.
+- Improved input validation and error handling.
+- Implemented support for multiple level-ups from experience rewards.
 ### Milestone 2 - December 4, 2026
 
 - Implemented interactive combat.
