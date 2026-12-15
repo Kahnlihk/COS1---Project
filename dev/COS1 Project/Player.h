@@ -66,4 +66,7 @@ public:
 	void EquipItem();
 	void UnequipItem();
 	void DisplayEquipment() const;
+
+	// Return the player's current level..
+	int GetLevel() const;
 };

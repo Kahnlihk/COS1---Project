@@ -12,6 +12,9 @@ private:
 	// Store the game's merchant..
 	Merchant _merchant;
 
+	// Track whether the player has defeated the final boss..
+	bool _gameWon = false;
+
 	// Display the game menu..(
 	void DisplayMenu();
 

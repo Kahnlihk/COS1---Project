@@ -10,6 +10,42 @@ This changelog documents the development, improvements, corrections, and testing
 
 ---
 
+## Milestone 4 - Finalizing Development
+
+**December 14, 2026**
+
+### Added
+
+- Developed a merchant system for purchasing and selling items.
+- Implemented health potion usage during and outside combat.
+- Added Orichalcum Sword and Orichalcum Armor.
+- Implemented level-based enemy progression.
+- Introduced DarkLord as the final boss.
+- Implemented final victory and Game Over conditions.
+
+### Improved
+
+- Expanded inventory management and combat menus.
+- Improved combat balancing through advanced equipment and health potions.
+- Prevented purchases with insufficient gold.
+- Prevented health potion usage when health is full.
+- Improved interaction between the Player, Enemy, Merchant, and Game classes.
+
+### Testing and Verification
+
+- Successfully built and tested the updated program.
+- Verified merchant purchasing and selling.
+- Verified character progression through Level 5.
+- Verified health potion access during combat.
+- Verified enemy health remains unchanged when accessing potions.
+- Verified advanced weapon attack bonuses.
+- Verified player death and Game Over.
+- Successfully defeated DarkLord.
+- Verified the final victory message and character statistics.
+- Verified successful program termination after victory and defeat.
+
+---
+
 ## Milestone 3 - Refactoring and Development
 
 **December 12, 2026**
@@ -121,7 +157,7 @@ I implemented Kari Asphodel's recommendation to support multiple level-ups from 
 - [x] Develop an inventory system.
 - [x] Develop an equipment system.
 - [x] Implement gold rewards.
-- [ ] Develop a merchant system.
-- [ ] Implement item purchasing and selling.
-- [ ] Introduce additional enemy types.
-- [ ] Implement boss encounters.
+- [x] Develop a merchant system.
+- [x] Implement item purchasing and selling.
+- [x] Introduce additional enemy types.
+- [x] Implement boss encounters.

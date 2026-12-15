@@ -475,3 +475,9 @@ void Player::RemoveItem(size_t index)
 		_inventory.erase(_inventory.begin() + index);
 	}
 }
+
+// Return the player's current level..
+int Player::GetLevel() const
+{
+	return _level;
+}

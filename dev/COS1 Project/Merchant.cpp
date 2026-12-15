@@ -12,10 +12,12 @@ Merchant::Merchant()
 	// Add weapons to the merchant's inventory..
 	_inventory.push_back(Item("Iron Sword", "Weapon", 15, 5, 0));
 	_inventory.push_back(Item("Steel Sword", "Weapon", 30, 10, 0));
+	_inventory.push_back(Item("Orichalcum Sword", "Weapon", 50, 15, 0));
 
 	// Add armor to the merchant's inventory..
 	_inventory.push_back(Item("Leather Armor", "Armor", 20, 0, 3));
 	_inventory.push_back(Item("Iron Armor", "Armor", 40, 0, 6));
+	_inventory.push_back(Item("Orichalcum Armor", "Armor", 50, 0, 15));
 }
 
 // Display the merchant's available merchandise..

@@ -15,7 +15,7 @@ void Game::Run()
     _player.CreateCharacter();
 
     // Repeat the menu until the player exits or dies..
-    while (choice != 5 && _player.GetHealth() > 0)
+    while (choice != 5 && _player.GetHealth() > 0 && !_gameWon)
     {
         DisplayMenu();
 
@@ -52,7 +52,16 @@ void Game::DisplayMenu()
 {
     ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
-    ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
+    
+    // Display the final boss ecnounter when the player reaches level 5..
+    if (_player.GetLevel() == 5)
+    {
+        ConsoleColor::Print("2. Fight DarkLord\n", ConsoleColor::Ink::Gold);
+    }
+    else
+    {
+        ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
+    }
     ConsoleColor::Print("3. Inventory Management\n", ConsoleColor::Ink::Orange);
     ConsoleColor::Print("4. Visit Merchant\n", ConsoleColor::Ink::Gold);
     ConsoleColor::Print("5. Exit Game\n", ConsoleColor::Ink::Magenta);
@@ -113,7 +122,8 @@ void Game::DisplayCombatMenu()
     ConsoleColor::Print("\n===== Combat Menu =====\n", ConsoleColor::Ink::Pink);
     ConsoleColor::Print("1. Attack Enemy\n", ConsoleColor::Ink::Pink);
     ConsoleColor::Print("2. View Character Statistics\n", ConsoleColor::Ink::Pink);
-    ConsoleColor::Print("3. Attempt to Escape\n", ConsoleColor::Ink::Pink);
+    ConsoleColor::Print("3. Use Health Potion\n", ConsoleColor::Ink::Pink);
+    ConsoleColor::Print("4. Attempt to Escape\n", ConsoleColor::Ink::Pink);
 }
 
 // Handle player and enemy attacks..
@@ -158,7 +168,7 @@ void Game::ResolveCombat(Enemy& enemy)
 
         ConsoleColor::Print("\nEnemy defeated!\n", ConsoleColor::Ink::Green);
         ConsoleColor::Print("Experience earned: " + std::to_string(enemy.GetExperienceReward()) + "\n", ConsoleColor::Ink::Green);
-    
+
         // Award gold to the player for defeating the enemy..
         _player.AddGold(enemy.GetGoldReward());
 
@@ -171,7 +181,26 @@ void Game::ResolveCombat(Enemy& enemy)
 
         // Notify the player of the loot received..
         ConsoleColor::Print("Loot received: " + loot.GetName() + "\n", ConsoleColor::Ink::Orange);
+
+        // Verify whether the player has defeated the final boss..
+        if (enemy.GetName() == "DarkLord")
+        {
+            // Record the player's victory..
+            _gameWon = true;
+
+            // Display the final victory message..
+            ConsoleColor::Print("\n===== VICTORY =====\n", ConsoleColor::Ink::Gold);
+            ConsoleColor::Print("You have defeated DarkLord!\n", ConsoleColor::Ink::Green);
+            ConsoleColor::Print("The realms have been saved!\n", ConsoleColor::Ink::Gold);
+            ConsoleColor::Print("Born with nothing. Forged through battle. Destined for legend.\n", ConsoleColor::Ink::Gold);
+
+            // Display the player's final character statistics..
+            _player.DisplayStats();
+
+            ConsoleColor::Print("\nThank you for playing!\n", ConsoleColor::Ink::Green);
+        }
     }
+
     else
     {
         ConsoleColor::Print("\nYou have been defeated. Game Over!\n", ConsoleColor::Ink::Red);
@@ -181,12 +210,13 @@ void Game::ResolveCombat(Enemy& enemy)
 // Handle combat between the player and an enemy..
 void Game::FightEnemy()
 {
-    Enemy enemy;
+    Enemy enemy(_player.GetLevel());
 
     // Store the player's combat selection..
     int combatChoice = 0;
 
-    ConsoleColor::Print("\nYou encountered an " + enemy.GetName() + "!\n", ConsoleColor::Ink::Blue);
+    // Announce the enemy encountered by the player..
+    ConsoleColor::Print("\nYou encountered: " + enemy.GetName() + "!\n", ConsoleColor::Ink::Blue);
 
     // Continue fighting until the player or enemy dies..
     while (_player.GetHealth() > 0 && enemy.GetHealth() > 0)
@@ -195,7 +225,7 @@ void Game::FightEnemy()
         DisplayCombatMenu();
 
         // Validate the player's combat selection..
-        combatChoice = Input::GetNumber("Enter your selection: ", 1, 3);
+        combatChoice = Input::GetNumber("Enter your selection: ", 1, 4);
 
         // Allow the player to view their character statistics..
         if (combatChoice == 2)
@@ -204,8 +234,18 @@ void Game::FightEnemy()
             continue;
         }
 
-        // Allow the player to escape from combat..
+        // Allow the player to use health potions during combat..
         if (combatChoice == 3)
+        {
+            _player.UseItem();
+
+            // Display the updated player and enemy health..
+            DisplayCombatHealth(enemy);
+            continue;
+        }
+
+        // Allow the player to escape from combat..
+        if (combatChoice == 4)
         {
             ConsoleColor::Print("\nYou escaped from combat!\n", ConsoleColor::Ink::Purple);
             return;
