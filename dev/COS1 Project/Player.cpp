@@ -169,13 +169,110 @@ void Player::DisplayInventory() const
 	}
 
 	// Display each item stored in the inventory..
-	for (const Item& item : _inventory)
+	for (size_t i = 0; i < _inventory.size(); i++)
 	{
-		ConsoleColor::Print(item.GetName() + " | Type: " + item.GetType() +   " | Value: " + 
-			std::to_string(item.GetValue()) + " Gold\n", ConsoleColor::Ink::Orange);
+		const Item& item = _inventory[i];
+
+		// Display the item's number, name, type, and value..
+		ConsoleColor::Print(std::to_string(i + 1) + ". " +
+			item.GetName() + " | Type: " + item.GetType() +
+			" | Value: " + std::to_string(item.GetValue()) +
+			" Gold\n", ConsoleColor::Ink::Orange);
+
+		// Display the item's attack bonus..
+		if (item.GetAttackBonus() > 0)
+		{
+			ConsoleColor::Print("   Attack Bonus: +" +
+				std::to_string(item.GetAttackBonus()) + "\n", ConsoleColor::Ink::Yellow);
+		}
+
+		// Display the item's defense bonus..
+		if (item.GetDefenseBonus() > 0)
+		{
+			ConsoleColor::Print("   Defense Bonus: +" +
+				std::to_string(item.GetDefenseBonus()) + "\n", ConsoleColor::Ink::Blue);
+		}
+
+		// Display the item's health restoration amount..
+		if (item.GetHealingAmount() > 0)
+		{
+			ConsoleColor::Print("   Health Restoration: +" +
+				std::to_string(item.GetHealingAmount()) + "\n", ConsoleColor::Ink::Red);
+		}
 	}
 
 	ConsoleColor::Print("Total Items: " + std::to_string(_inventory.size()) + "\n", ConsoleColor::Ink::Orange);
+}
+
+// Allow the player to use a consumable item..
+void Player::UseItem()
+{
+	// Store the locations of available consumable items..
+	std::vector<size_t> consumableItems;
+
+	ConsoleColor::Print("\n===== Use Item =====\n", ConsoleColor::Ink::Orange);
+
+	// Locate and display consumable items..
+	for (size_t i = 0; i < _inventory.size(); i++)
+	{
+		const Item& item = _inventory[i];
+
+		if (item.GetType() == "Consumable")
+		{
+			consumableItems.push_back(i);
+
+			ConsoleColor::Print(std::to_string(consumableItems.size()) + ". " +
+				item.GetName() + " | Healing: +" +
+				std::to_string(item.GetHealingAmount()) + "\n", ConsoleColor::Ink::Orange);
+		}
+	}
+
+	// Verify that consumable items are available..
+	if (consumableItems.empty())
+	{
+		ConsoleColor::Print("No consumable items available.\n", ConsoleColor::Ink::Orange);
+		return;
+	}
+
+	// Allow the player to cancel the selection..
+	std::cout << "0. Cancel\n";
+
+	int choice = Input::GetNumber("Select an item: ", 0, static_cast<int>(consumableItems.size()));
+
+	if (choice == 0)
+	{
+		return;
+	}
+
+	// Prevent wasting a potion at full health..
+	if (_health == _maxHealth)
+	{
+		ConsoleColor::Print("\nYour health is already full.\n", ConsoleColor::Ink::Green);
+		return;
+	}
+
+	// Retrieve the selected consumable item..
+	size_t itemIndex = consumableItems[choice - 1];
+	const Item& item = _inventory[itemIndex];
+
+	int previousHealth = _health;
+
+	// Restore the player's health..
+	_health += item.GetHealingAmount();
+
+	// Prevent health from exceeding maximum health..
+	if (_health > _maxHealth)
+	{
+		_health = _maxHealth;
+	}
+
+	// Display the item used and actual health restored..
+	ConsoleColor::Print("\nUsed: " + item.GetName() + "\n", ConsoleColor::Ink::Green);
+
+	ConsoleColor::Print("Health restored: " + std::to_string(_health - previousHealth) + "\n", ConsoleColor::Ink::Red);
+
+	// Remove the consumed item from the inventory..
+	_inventory.erase(_inventory.begin() + itemIndex);
 }
 
 // Increase the player's accumulated gold..

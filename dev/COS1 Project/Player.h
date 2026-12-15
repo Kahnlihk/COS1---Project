@@ -45,6 +45,7 @@ public:
 	// Manage the player's inventory..
 	void AddItem(const Item& item);
 	void DisplayInventory() const;
+	void UseItem();
 
 	// Manage the player's gold..
 	void AddGold(int amount);

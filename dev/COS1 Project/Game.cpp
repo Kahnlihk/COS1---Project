@@ -15,12 +15,12 @@ void Game::Run()
     _player.CreateCharacter();
 
     // Repeat the menu until the player exits or dies..
-    while (choice != 7 && _player.GetHealth() > 0)
+    while (choice != 4 && _player.GetHealth() > 0)
     {
         DisplayMenu();
 
         // Validate the player's main menu selection..
-        choice = Input::GetNumber("Enter your selection: ", 1, 7);
+        choice = Input::GetNumber("Enter your selection: ", 1, 4);
 
         switch (choice)
         {
@@ -33,22 +33,10 @@ void Game::Run()
             break;
 
         case 3:
-            _player.DisplayInventory();
+            ManageInventory();
             break;
 
         case 4:
-            _player.DisplayEquipment();
-            break;
-
-        case 5:
-            _player.EquipItem();
-            break;
-
-        case 6:
-            _player.UnequipItem();
-            break;
-
-        case 7:
             std::cout << "\nThank you for playing!\n";
             break;
         }
@@ -56,16 +44,63 @@ void Game::Run()
 }
 
 // Display the main game menu..
+// Display the main game menu..
 void Game::DisplayMenu()
 {
     ConsoleColor::Print("\n===== Main Menu =====\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("1. Character Statistics\n", ConsoleColor::Ink::Magenta);
     ConsoleColor::Print("2. Fight an Alien\n", ConsoleColor::Ink::Magenta);
-    ConsoleColor::Print("3. View Inventory\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("4. View Equipped Items\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("5. Equip Item\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("6. Unequip Item\n", ConsoleColor::Ink::Orange);
-    ConsoleColor::Print("7. Exit Game\n", ConsoleColor::Ink::Magenta);
+    ConsoleColor::Print("3. Inventory Management\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("4. Exit Game\n", ConsoleColor::Ink::Magenta);
+}
+
+// Display the player's inventory menu..
+void Game::DisplayInventoryMenu()
+{
+    ConsoleColor::Print("\n===== Inventory Menu =====\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("1. View Inventory\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("2. View Equipped Items\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("3. Equip Item\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("4. Unequip Item\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("5. Use Item\n", ConsoleColor::Ink::Orange);
+    ConsoleColor::Print("0. Return to Main Menu\n", ConsoleColor::Ink::Orange);
+}
+
+// Manage the player's inventory selections..
+void Game::ManageInventory()
+{
+    int choice = 0;
+
+    do
+    {
+        DisplayInventoryMenu();
+
+        choice = Input::GetNumber("Enter your selection: ", 0, 5);
+
+        switch (choice)
+        {
+        case 1:
+            _player.DisplayInventory();
+            break;
+
+        case 2:
+            _player.DisplayEquipment();
+            break;
+
+        case 3:
+            _player.EquipItem();
+            break;
+
+        case 4:
+            _player.UnequipItem();
+            break;
+
+        case 5:
+            _player.UseItem();
+            break;
+        }
+
+    } while (choice != 0);
 }
 
 // Display the combat menu..

@@ -8,8 +8,14 @@ private:
 	// Store the player's character..
 	Player _player;
 
-	// Display the game menu..
+	// Display the game menu..(
 	void DisplayMenu();
+
+	// Display the player's inventory menu..
+	void DisplayInventoryMenu();
+
+	// Manage the player's inventory selections..
+	void ManageInventory();
 
 	// Handle combat with an enemy..
 	void FightEnemy();
